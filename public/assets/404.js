@@ -5,7 +5,6 @@ import {
 } from "./lib.js";
 import { createPlatter } from "./platter.js";
 import { createSound } from "./sound.js";
-import { applyLanguage } from "./i18n.js";
 import { rescued, remember, forgetAll } from "./store.js";
 import "./offline.js";
 
@@ -36,17 +35,6 @@ if (history.length > 1) {
   $("back").hidden = false;
   $("back").addEventListener("click", () => history.back());
 }
-
-const languages = document.querySelector(".languages");
-languages.hidden = false;
-languages.addEventListener("click", (event) => {
-  const choice = event.target.closest("button[data-lang]");
-  if (!choice) return;
-  applyLanguage($("escape"), choice.dataset.lang);
-  for (const button of languages.children) {
-    button.setAttribute("aria-pressed", String(button === choice));
-  }
-});
 
 $("sound").hidden = false;
 $("sound").addEventListener("click", () => {
