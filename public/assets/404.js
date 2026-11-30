@@ -4,7 +4,6 @@ import {
   address, buildChain, buildLetter, fileName, junkFor, portrait, readablePath, suggest,
 } from "./lib.js";
 import { createPlatter } from "./platter.js";
-import { createSound } from "./sound.js";
 import { rescued, remember, forgetAll } from "./store.js";
 import "./offline.js";
 
@@ -14,7 +13,6 @@ const path = readablePath(location.pathname);
 const chain = buildChain(location.pathname);
 const letter = buildLetter(path);
 const guess = suggest(path);
-const sound = createSound();
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let step = 0; // number of pieces recovered
@@ -35,13 +33,6 @@ if (history.length > 1) {
   $("back").hidden = false;
   $("back").addEventListener("click", () => history.back());
 }
-
-$("sound").hidden = false;
-$("sound").addEventListener("click", () => {
-  const on = sound.toggle();
-  $("sound").setAttribute("aria-pressed", String(on));
-  $("sound").textContent = `Sound: ${on ? "on" : "off"}`;
-});
 
 /* ---- The disk ---- */
 
@@ -82,7 +73,6 @@ function drawSlots() {
 
 function read(spot) {
   platter.read(spot);
-  sound.seek();
   const index = chain.findIndex((s) => s.track === spot.track && s.number === spot.number);
 
   if (step < PIECES && index === step) {
@@ -92,15 +82,12 @@ function read(spot) {
     platter.progress(step);
     drawSlots();
     if (step === PIECES) return finish();
-    sound.found();
     say(`Piece ${step}: ${letter[step - 1]} ${pointer()}`);
   } else if (index >= 0 && index < step) {
     say(`Piece ${index + 1} again: ${letter[index]}${step < PIECES ? ` ${pointer()}` : ""}`);
   } else if (index > step) {
-    sound.miss();
     say(`${address(spot)} holds a later piece. They only open in order. ${pointer()}`, "miss");
   } else {
-    sound.miss();
     misses += 1;
     platter.mark(spot, "empty", "no piece here");
     say(`${address(spot)} holds ${junkFor(path, spot)}. Not your file.${step < PIECES ? ` ${pointer()}` : ""}`, "miss");
@@ -113,7 +100,6 @@ function finish() {
   stopAuto();
   const seenBefore = rescued().includes(path);
   remember(path);
-  sound.complete();
   platter.celebrate();
   say(seenBefore
     ? "File recovered. You have rescued this one before, and it remembers you."
