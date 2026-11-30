@@ -2,11 +2,8 @@ Lost Cluster
 
 A custom HTTP 404 page for the haX.baby 404 Hackathon. World: Old computer.
 
-Live site: https://lost-cluster.netlify.app
 
-Try a broken link: https://lost-cluster.netlify.app/ghost and https://lost-cluster.netlify.app/deep/lost/page
-
-The story
+Try a broken link: https://lost-cluster.netlify.app/ghost 
 
 The address you asked for is a file that broke into five pieces on a failing disk. Read the right sector to find piece one. Each piece points to the next, one pointer is scratched, and the recovered file leaves you a note, a pixel portrait and a way home. Every broken address scatters differently and writes its own note.
 
@@ -55,10 +52,6 @@ Messages are announced to screen readers.
 Reduced motion removes the spin and head movement, and automatic recovery is instant.
 Works at 360px width. No frameworks, trackers, images or third-party requests.
 AI disclosure
-
-Claude (Anthropic) was used to propose the concept and to write the code, visual design, copy, tests and this README, working from the official problem statement. It also tested the site locally in a headless browser.
-
-Team contribution: decided to remove the language and sound options, uploaded the code to GitHub, applied the edits, deployed it on Netlify and checked the live site.
 
 Credits
 Anton by The Anton Project Authors, SIL OFL 1.1
