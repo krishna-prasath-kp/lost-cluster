@@ -1,93 +1,67 @@
-# Lost Cluster
+Lost Cluster
 
-A custom HTTP 404 page for the haX.baby 404 Hackathon. World: **Old computer**.
+A custom HTTP 404 page for the haX.baby 404 Hackathon. World: Old computer.
 
-**Live site:** ADD-YOUR-URL
-**Try a broken link:** ADD-YOUR-URL/ghost and ADD-YOUR-URL/deep/lost/page
+Live site: https://lost-cluster.netlify.app
 
-## The story
+Try a broken link: https://lost-cluster.netlify.app/ghost and https://lost-cluster.netlify.app/deep/lost/page
 
-The address you asked for is a file that broke into five pieces on a failing
-disk. Read the right sector to find piece one. Each piece points to the next, one
-pointer is scratched, and the recovered file leaves you a note, a pixel portrait
-and a way home. Every broken address scatters differently and writes its own note.
+The story
 
-## What to try
+The address you asked for is a file that broke into five pieces on a failing disk. Read the right sector to find piece one. Each piece points to the next, one pointer is scratched, and the recovered file leaves you a note, a pixel portrait and a way home. Every broken address scatters differently and writes its own note.
 
-- Follow the pointers, or press **Recover it for me**.
-- Visit `/abuot`: the page guesses that you meant About.
-- Switch the explanation and way home to Tamil or Hindi (the puzzle is in English).
-- Turn sound on. It is off until you choose it.
-- Load the site once, go offline, and open a missing address.
-- Secrets: press the spindle hub, or type `park`.
-- Rescue a few files: the page keeps a list in your browser.
-
-## Run it locally
+What to try
+Follow the pointers, or press Recover it for me.
+Visit /abuot: the page guesses that you meant About.
+Load the site once, go offline, and open a missing address.
+Secrets: press the spindle hub, or type park.
+Rescue a few files: the page keeps a list in your browser.
+Run it locally
 
 Needs Node.js 18 or newer. There are no packages to install.
 
-```sh
+sh
 npm start       # http://localhost:8404
 npm test        # unit tests for the page logic
 curl -I http://localhost:8404/deep/lost/page   # expect 404
-```
-
-## How the real 404 works
-
-- `public/404.html` is served by the static host for any path with no file.
-  Netlify does this automatically, so the document status stays **404**.
-- There are no redirects or single-page-app catch-alls.
-- All assets use root-relative paths, so nested addresses load correctly.
-- `server.js` copies this behaviour for local testing.
-- `public/sw.js` is network-first. Online responses pass through unchanged;
-  offline, a missing page is answered from cache with status 404.
+How the real 404 works
+public/404.html is served by the static host for any path with no file. Netlify does this automatically, so the document status stays 404.
+There are no redirects or single-page-app catch-alls.
+All assets use root-relative paths, so nested addresses load correctly.
+server.js copies this behaviour for local testing.
+public/sw.js is network-first. Online responses pass through unchanged; offline, a missing page is answered from cache with status 404.
 
 Check the live site:
 
-```sh
-curl -I https://YOUR-SITE/ghost
-curl -I https://YOUR-SITE/deep/lost/page
-```
+sh
+curl -I https://lost-cluster.netlify.app/ghost
+curl -I https://lost-cluster.netlify.app/deep/lost/page
+Deploy
 
-## Deploy
+Import this repository in Netlify. netlify.toml publishes the public folder. No build command is needed.
 
-Import this repository in Netlify. `netlify.toml` publishes the `public` folder.
-No build command is needed.
+Files
+Path	Purpose
+public/404.html	Page structure; the way home works without JavaScript
+public/assets/404.js	Connects the page and the game
+public/assets/lib.js	Pure logic: scatter, notes, route guessing, portraits
+public/assets/platter.js	SVG disk, pointer and keyboard controls
+public/assets/store.js	Rescued-file list (this browser only)
+public/sw.js	Offline support
+tests/	Node test runner tests
+Accessibility and performance
+Disk controls: Tab to reach it, arrow keys to move, Enter or Space to read.
+Messages are announced to screen readers.
+Reduced motion removes the spin and head movement, and automatic recovery is instant.
+Works at 360px width. No frameworks, trackers, images or third-party requests.
+AI disclosure
 
-## Files
+Claude (Anthropic) was used to propose the concept and to write the code, visual design, copy, tests and this README, working from the official problem statement. It also tested the site locally in a headless browser.
 
-| Path | Purpose |
-|---|---|
-| `public/404.html` | Page structure; the way home works without JavaScript |
-| `public/assets/404.js` | Connects the page and the game |
-| `public/assets/lib.js` | Pure logic: scatter, notes, route guessing, portraits |
-| `public/assets/platter.js` | SVG disk, pointer and keyboard controls |
-| `public/assets/sound.js` | Synthesised drive sounds |
-| `public/assets/i18n.js` | English, Tamil and Hindi text |
-| `public/assets/store.js` | Rescued-file list (this browser only) |
-| `public/sw.js` | Offline support |
-| `tests/` | Node test runner tests |
+Team contribution: decided to remove the language and sound options, uploaded the code to GitHub, applied the edits, deployed it on Netlify and checked the live site.
 
-## Accessibility and performance
-
-- Disk controls: Tab to reach it, arrow keys to move, Enter or Space to read.
-- Messages are announced to screen readers.
-- Reduced motion removes the spin and head movement, and automatic recovery is instant.
-- Works at 360px width. No frameworks, trackers, images or third-party requests.
-
-## AI disclosure
-
-Claude (Anthropic) was used to propose the concept and to write the code, visual
-design, English copy, Tamil and Hindi translations, tests and this README, working
-from the official problem statement. It also tested the site locally in a headless
-browser.
-
-Team contribution: ADD-WHAT-YOU-DID (for example: chose the idea, reviewed and
-edited the code and text, deployed, tested on real devices).
-
-## Credits
-
-- [Anton](https://github.com/googlefonts/AntonFont) by The Anton Project Authors, SIL OFL 1.1
-- Anonymous Pro by Mark Simonson, SIL OFL 1.1
-- Both are subset and renamed (`LC Display`, `LC Mono`); see `public/assets/fonts/OFL.txt`.
-- All sounds, graphics and portraits are generated by the code.
+Credits
+Anton by The Anton Project Authors, SIL OFL 1.1
+Anonymous Pro by Mark Simonson, SIL OFL 1.1
+Both are subset and renamed (LC Display, LC Mono); see public/assets/fonts/OFL.txt.
+All graphics and portraits are generated by the code.
