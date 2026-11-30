@@ -4,7 +4,7 @@ A custom HTTP 404 page for the haX.baby 404 Hackathon. World: **Old computer**.
 
 **Live site:** https://lost-cluster.netlify.app
 
-**Try a broken link:** https://lost-cluster.netlify.app/ghost and https://lost-cluster.netlify.app/deep/lost/page
+**Try a broken link:** https://lost-cluster.netlify.app/ghost 
 
 ## The story
 
