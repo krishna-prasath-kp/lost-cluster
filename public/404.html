@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404: This page isn’t on the disk | Lost Cluster</title>
+  <meta name="description" content="Page not found. Go home, or recover what is left of the missing file.">
+  <meta name="theme-color" content="#0b423c">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/lc-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/404.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="/">Lost Cluster</a>
+    <div class="bar-tools">
+      <div class="languages" role="group" aria-label="Language" hidden>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="ta" lang="ta" aria-pressed="false">தமிழ்</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button type="button" id="sound" aria-pressed="false" hidden>Sound: off</button>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="escape" id="escape" aria-labelledby="headline">
+      <p class="code">404</p>
+      <h1 id="headline" data-text="headline">This page isn’t on the disk.</h1>
+      <p>
+        <span data-text="before">There’s no page at </span><code id="path" dir="ltr">this address</code><span data-text="after">. The address may be mistyped, or the page may have moved.</span>
+      </p>
+      <nav class="routes" aria-label="Ways back">
+        <a class="button primary" href="/" data-text="home">Go to the home page</a>
+        <button type="button" class="button" id="back" data-text="back" hidden>Go back</button>
+      </nav>
+      <p id="suggestion" class="suggestion" hidden>
+        <span data-text="maybe">Did you mean</span> <a id="suggestion-link" href="/"></a>
+      </p>
+      <noscript><p>The disk recovery game needs JavaScript. The home page link above works without it.</p></noscript>
+    </section>
+
+    <section class="drive" id="drive" aria-labelledby="drive-title" lang="en" hidden>
+      <h2 id="drive-title">Recover the missing file</h2>
+      <p id="drive-help">The file broke into five pieces. Each piece tells you where the next one is. Letters are rings, numbers run like a clock face.</p>
+
+      <p class="task" id="task" role="status" aria-live="polite"></p>
+
+      <div class="platter-wrap">
+        <svg id="platter" viewBox="0 0 400 400" role="group" aria-label="Disk platter with 36 sectors. Use the arrow keys to move and Enter to read." aria-describedby="drive-help"></svg>
+      </div>
+
+      <ol class="slots" id="slots" aria-label="Recovered pieces"></ol>
+
+      <div class="drive-actions">
+        <button type="button" class="button" id="auto">Recover it for me</button>
+        <button type="button" class="button quiet" id="restart" hidden>Scatter it again</button>
+      </div>
+
+      <article class="report" id="report" tabindex="-1" aria-labelledby="report-title" hidden>
+        <canvas id="portrait" width="9" height="9" role="img" aria-label="A small pixel portrait generated from the missing address"></canvas>
+        <h2 id="report-title"></h2>
+        <p class="report-status">Recovered, 5 of 5 pieces</p>
+        <div id="letter"></div>
+        <p class="report-route">Nearest page that exists: <a id="report-link" href="/"></a></p>
+        <button type="button" class="button" id="copy">Copy recovery report</button>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+      </article>
+
+      <section class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
+        <h2 id="drawer-title">Files you have rescued</h2>
+        <p id="drawer-note"></p>
+        <ul id="rescued"></ul>
+        <button type="button" class="button quiet" id="forget">Empty this list</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

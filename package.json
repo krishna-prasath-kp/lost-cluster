@@ -1,0 +1,11 @@
+{
+  "name": "lost-cluster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A custom 404 page: recover the missing file from a scattered disk.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
