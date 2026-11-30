@@ -74,7 +74,8 @@ No build command is needed.
 
 ## AI disclosure
 
-Planning, design, testing was done by me
+Planning, design, testing was done by Team
+
 Claude (Anthropic): code generation
 
 
