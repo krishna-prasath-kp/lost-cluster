@@ -74,9 +74,9 @@ No build command is needed.
 
 ## AI disclosure
 
-Claude (Anthropic): concept, code, design, copy, tests and README.
-<br>
-Me: removed the language and sound options, deployed the site and checked it.
+Planning, design, testing was done by me
+Claude (Anthropic): code generation
+
 
 ## Credits
 
