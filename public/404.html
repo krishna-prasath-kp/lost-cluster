@@ -16,22 +16,19 @@
 
   <header class="bar">
     <a class="brand" href="/">Lost Cluster</a>
- 
   </header>
 
   <main id="main" class="layout">
     <section class="escape" id="escape" aria-labelledby="headline">
       <p class="code">404</p>
-      <h1 id="headline" data-text="headline">This page isn’t on the disk.</h1>
-      <p>
-        <span data-text="before">There’s no page at </span><code id="path" dir="ltr">this address</code><span data-text="after">. The address may be mistyped, or the page may have moved.</span>
-      </p>
+      <h1 id="headline">This page isn’t on the disk.</h1>
+      <p>There’s no page at <code id="path" dir="ltr">this address</code>. The address may be mistyped, or the page may have moved.</p>
       <nav class="routes" aria-label="Ways back">
-        <a class="button primary" href="/" data-text="home">Go to the home page</a>
-        <button type="button" class="button" id="back" data-text="back" hidden>Go back</button>
+        <a class="button primary" href="/">Go to the home page</a>
+        <button type="button" class="button" id="back" hidden>Go back</button>
       </nav>
       <p id="suggestion" class="suggestion" hidden>
-        <span data-text="maybe">Did you mean</span> <a id="suggestion-link" href="/"></a>
+        Did you mean <a id="suggestion-link" href="/"></a>
       </p>
       <noscript><p>The disk recovery game needs JavaScript. The home page link above works without it.</p></noscript>
     </section>
